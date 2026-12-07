@@ -1,0 +1,5 @@
+# Everything the automations need. Install once: python3 -m pip install -r requirements.txt
+httpx>=0.27.0
+python-dotenv>=1.0.0
+pyyaml>=6.0
+requests>=2.31

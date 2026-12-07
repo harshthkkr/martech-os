@@ -1,0 +1,53 @@
+# Outreach harness client registry. No secrets here: API keys live in each
+# client's accounts/<client>/.env (see env_file). Machine config only; human
+# state (ledger, approvals, experiments) lives in accounts/<client>/loop-state.yaml.
+#
+# Every client inherits `defaults` and can override any key.
+
+defaults:
+  kpi:
+    leads_per_week: 3.5              # what "on pace" means; define a lead per client in loop-state.yaml
+    pacing: { wed_floor: 2, fri_floor: 3 }
+  guardrails:
+    # LinkedIn (HeyReach)
+    planned_invites_per_day: 12      # runway is measured at the PLANNED pace, not the observed one
+    max_invites_per_day: 20          # hard ceiling for one seat
+    min_accept_rate_14d: 0.30
+    reply_per_accept_floor: 0.20
+    # Email (Instantly)
+    planned_new_leads_per_day: 30
+    max_bounce_rate: 0.03
+    min_email_reply_rate: 0.01
+    min_sends_for_verdict: 50        # per campaign, before any MESSAGING verdict
+    # Set true when the client signs off every prospect-facing change:
+    # items become review packages instead of executable actions.
+    client_approval_required: false
+  queue:
+    min_days_of_approved_leads: 7
+    campaign_low_leads_threshold: 20
+  copy_rules:
+    # House style + spam words. Any live sequence containing one becomes an AUDIT item.
+    banned_phrases: ["\u2014"]       # em dash. Add e.g. "guaranteed", "risk-free", "act now"
+
+clients:
+  # Worked example. Runs on built-in sample data so you can see a full brief
+  # without any API keys. Copy this block for a real client and set demo: false.
+  acme-analytics:
+    enabled: true
+    demo: true
+    owner: you
+    env_file: accounts/acme-analytics/.env
+    channels: [heyreach, instantly]
+    heyreach: { api_key_env: HEYREACH_API_KEY }
+    instantly: { api_key_env: INSTANTLY_API_KEY }
+
+  # A quality-first client in a small market who approves everything:
+  # example-quality-first:
+  #   enabled: false
+  #   env_file: accounts/example-quality-first/.env
+  #   channels: [heyreach]
+  #   motion: quality_first          # never recommend more volume; small screened batches
+  #   heyreach: { api_key_env: HEYREACH_API_KEY }
+  #   guardrails:
+  #     max_invites_per_day: 15
+  #     client_approval_required: true

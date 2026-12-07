@@ -1,0 +1,28 @@
+# Meeting action-items agent config. No secrets here (FATHOM_API_KEY lives in the repo-root .env).
+
+agency_name: "Your Agency"      # used in prompts and to recognise items owned by "the agency"
+default_client: internal        # folder for meetings that match no client (accounts/internal/)
+
+# First run looks back this many days. After that, only new recordings are processed.
+lookback_days: 7
+
+# Your team. Items owned by these people are "ours" (worked via /meeting-actions).
+# Everything else is tracked as "waiting" (for follow-ups).
+team:
+  - name: Alex Morgan
+    aliases: [alex]
+    slack_id: ""                # optional: Slack member id, for overdue mentions
+  - name: Sam Lee
+    aliases: [sam]
+    slack_id: ""
+
+# Meeting -> client folder. Matched by invitee email domain first, then title keywords.
+clients:
+  acme-analytics:
+    domains: [acme-analytics.example]
+    title_keywords: [acme]
+    # client_approval: Jordan   # uncomment if this client signs off everything:
+    #                           # items become review packages, never direct execution
+
+# Model for headless extraction (claude -p). Leave blank for the CLI default.
+model: ""

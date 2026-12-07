@@ -1,0 +1,5 @@
+{
+  "_comment": "Expected cadence per job in days. check-stale alerts when a job misses its window.",
+  "acme-analytics/daily_funding": 1,
+  "acme-analytics/weekly_signals": 7
+}

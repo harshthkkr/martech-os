@@ -1,0 +1,35 @@
+# Hiring-signals agent config. Every key is optional: anything left out uses the
+# defaults in main.py. Tune these to the roles that signal "they need us".
+
+# LinkedIn post search (harvestapi/linkedin-post-search). Plain keywords work best.
+linkedin_queries:
+  - hiring GTM
+  - hiring head of growth
+  - hiring growth marketer
+  - hiring content marketer
+  - hiring head of content
+  - hiring demand generation
+  - hiring founding marketer
+  - looking for marketing agency
+
+# X advanced search (apidojo/tweet-scraper).
+x_queries:
+  - '"hiring" ("GTM" OR "go-to-market" OR "growth marketer" OR "head of growth" OR "founding marketer") lang:en -filter:replies'
+  - '"hiring" ("content marketer" OR "head of content" OR "content lead" OR "content strategist") lang:en -filter:replies'
+
+# Location-bound roles (on-site, hybrid) are dropped unless the post is remote-friendly
+# or mentions one of these places. Put your own city/country here, lowercase.
+home_region_patterns: []
+#  - london
+#  - united kingdom
+#  - uk
+
+# Posts mentioning these are flagged as open to outside help and sorted first.
+agency_patterns:
+  - marketing agency
+  - content agency
+  - fractional
+  - freelance
+  - contractor
+  - part-time
+  - consultant

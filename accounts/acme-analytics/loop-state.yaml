@@ -1,0 +1,39 @@
+# Outreach loop state for acme-analytics. Written ONLY by /outreach-actions (or by
+# hand). The morning harness (automations/outreach-harness/) reads it daily.
+
+client: acme-analytics
+updated: 2026-11-20
+
+kpi:
+  target_per_week: 3.5
+  lead_definition: >-
+    A hot or warm reply from an ICP-fit account (per context/icp.md) that agrees
+    to a call or asks for the tracking-plan template.
+  week_start: 2026-11-16
+
+campaigns:
+  - {name: "Founders - Series A SaaS", channel: heyreach, id: 101, status: live, started: 2026-10-26, leads: 120}
+  - {name: "Heads of Product - Fintech", channel: heyreach, id: 102, status: live, started: 2026-10-26, leads: 96}
+  - {name: "VP Data - Mid-market", channel: heyreach, id: 103, status: live, started: 2026-11-02, leads: 75}
+  - {name: "Ops leaders - ROI calculator", channel: instantly, id: c-ops, status: live, started: 2026-11-02, leads: 400}
+  - {name: "RevOps - Teardown offer", channel: instantly, id: c-revops, status: live, started: 2026-11-02, leads: 250}
+
+queues:
+  - {source: "Series A SaaS, hiring PMs (job posts)", screened: 60, approved: 40, note: "next founders batch"}
+
+experiments:
+  - id: EXP-002
+    hypothesis: "Hiring-signal opener beats product-question opener for VP Data"
+    variant: "Ask about the open analytics role instead of event naming"
+    started: 2026-11-16
+    verdict_criteria: "reply rate after 50 conversations started; one variable only"
+    verdict: null
+
+# The KPI source of truth. Empty here so the demo falls back to platform tags;
+# real entries look like the commented line below.
+lead_ledger: []
+  # - {date: 2026-11-18, campaign: "Founders - Series A SaaS", lead: "Sam Rivera, Fernwood Software", type: hot}
+
+approvals: []
+
+pending_actions: []

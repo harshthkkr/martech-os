@@ -1,0 +1,30 @@
+# Outreach loop state for <client>. Written ONLY by /outreach-actions (or by
+# hand). The morning harness (automations/outreach-harness/) reads it daily.
+# Enable the client in automations/outreach-harness/clients.yaml to activate.
+
+client: <client-slug>
+updated: <YYYY-MM-DD>
+
+kpi:
+  target_per_week: 3.5
+  lead_definition: ""      # what counts as a lead for THIS client
+  week_start: <YYYY-MM-DD>
+
+campaigns: []
+  # - {name: "", channel: instantly|heyreach, id: null, status: live|draft|finished, started: null, leads: 0}
+
+queues: []
+  # - {source: "", screened: 0, approved: 0, note: ""}
+
+experiments: []
+  # - {id: EXP-001, hypothesis: "", variant: "", started: null, verdict_criteria: "", verdict: null}
+
+lead_ledger: []
+  # - {date: <YYYY-MM-DD>, campaign: "", lead: "Name, Company", type: hot|warm}
+
+approvals: []
+  # required for clients with client_approval_required (the client signs off every list/copy change)
+  # - {date: <YYYY-MM-DD>, item: "client-review/<date>-<slug>", approved_by: "", evidence: ""}
+
+pending_actions: []
+  # - {id: <date>-<client>-<n>, type: REFILL, created: <YYYY-MM-DD>, status: proposed|approved|done|dismissed}
