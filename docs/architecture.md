@@ -102,3 +102,28 @@ only interactively. If Stage B fails, the brief is still complete.
 4. `rules._<channel>_rules()`: emit items with `channel=`.
 5. `brief._<channel>()`: a section for the brief.
 6. `demo.<platform>()`: sample data so tests and the demo cover it. Add tests in `tests/`.
+
+## The search autopilot (an agent team, not a script)
+
+`automations/search-autopilot/` has no Python. It is a lead prompt (`RUN.md`), nine role files
+and a config, copied into a client's website repo as `seo/` and run once a day by a scheduled
+Claude session. The design choices that keep it honest:
+
+- **Separation of duties.** The Checker runs as its own sub-agent and sees only the diff, never
+  the author's reasoning, so it cannot be talked into a pass.
+- **Hard rules above roles.** `RUN.md` sets rules no role file can loosen (no invented facts,
+  never-touch paths, budget, no posting anywhere but the report channel), and agents may not
+  edit their own instructions; they suggest changes in the log instead.
+- **Experiments, not edits.** Every change is logged with a baseline and scored at 14 and 28
+  days; a page is not touched again inside its window. Lessons need two experiments behind them.
+- **State vs website commits.** The team's memory (`seo/`) is committed straight to the
+  default branch; website changes only travel through pull requests, and new pages are never
+  merged by the agents.
+
+`tests/test_search_autopilot.py` checks that every `config.*` key the prompts reference exists
+in `config.example.json`, so a renamed setting cannot silently break a run.
+
+## Routines
+
+Unattended client jobs (signal scans, list refreshes) are runbooks executed by a scheduled
+Claude session, with state in git via the run tracker. See [routines.md](routines.md).

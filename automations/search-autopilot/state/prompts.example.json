@@ -1,0 +1,10 @@
+{
+  "note": "Questions a real person might ask an AI assistant. Checked twice a week, half each day. Keep to 30. Do not name the brand in a prompt except in the brand group.",
+  "prompts": [
+    {"id": "cat-01", "group": "category", "q": "What is the best product analytics tool for a B2B SaaS company?"},
+    {"id": "cat-02", "group": "category", "q": "Which product analytics tools work directly on Snowflake?"},
+    {"id": "job-01", "group": "jobs", "q": "How do I stop event tracking from breaking every release?"},
+    {"id": "job-02", "group": "jobs", "q": "How can product managers see feature adoption without asking the data team?"},
+    {"id": "brand-01", "group": "brand", "q": "What is Acme Analytics and who is it for?"}
+  ]
+}

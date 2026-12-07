@@ -1,0 +1,78 @@
+{
+  "mode": "dry-run",
+  "mode_note": "dry-run = never change the website; write proposals in seo/proposals/ and report. live = small fixes that pass the Checker may be merged. Only the owner changes this value.",
+  "timezone": "America/Chicago",
+  "site": {
+    "origin": "https://www.acme-analytics.example",
+    "production_branch": "main",
+    "about": "Warehouse-native product analytics for B2B SaaS product teams. Goal: product leaders find the guides through Google and AI answers, then book a demo.",
+    "voice": "Calm, specific, peer to peer. US English. No hype.",
+    "conversion_event": "demo_click",
+    "search_console_property": "sc-domain:acme-analytics.example",
+    "analytics_property_id": "",
+    "page_template": "guides/tracking-plan/index.html",
+    "title_suffix": " | Acme Analytics"
+  },
+  "slack": {
+    "channel_id": "",
+    "people": {"owner": "", "marketing": ""},
+    "mention_note": "Write a mention as <@USER_ID>; everyone in the channel is <!channel>."
+  },
+  "budget": {
+    "monthly_cap_usd": 5.0,
+    "single_call_max_usd": 0.03,
+    "answer_tracker_daily_usd": 0.30,
+    "ledger": "state/spend-ledger.json"
+  },
+  "limits": {
+    "auto_publish_batches_per_day": 1,
+    "auto_publish_max_changed_lines": 40,
+    "strategist_actions_per_day": 3,
+    "new_pages_per_week": 2
+  },
+  "auto_publish_paths": [
+    "index.html",
+    "guides/index.html",
+    "guides/tracking-plan/index.html",
+    "guides/product-metrics/index.html",
+    "sitemap.xml",
+    "llms.txt"
+  ],
+  "never_touch_paths": [
+    "privacy/",
+    "terms/",
+    "pricing/",
+    "assets/analytics.js",
+    "robots.txt",
+    "vercel.json"
+  ],
+  "season": {
+    "note": "Peak start (MM-DD) of each page's search season. Leave empty if the category has no season.",
+    "peaks": {}
+  },
+  "reporting": {
+    "internal_countries": [],
+    "excluded_query_languages": [],
+    "brand_terms": ["acme analytics", "acmeanalytics"]
+  },
+  "weekly": {
+    "answer_tracker_days": "Monday and Thursday (half the prompts each day)",
+    "outreach_day": "Monday",
+    "coach_day": "Sunday"
+  },
+  "data_tools": {
+    "note": "Name the exact tools or connector endpoints your environment has. Check the price before every paid call.",
+    "free": {
+      "search_console_performance": "Search Console search analytics (API or connector)",
+      "search_console_url_inspection": "Search Console URL inspection",
+      "analytics_report": "GA4 Data API runReport (property above)"
+    },
+    "paid": {
+      "ai_answer_chatgpt": "a ChatGPT-with-search scraper (about $0.003 per prompt)",
+      "ai_answer_second_engine": "a second answer engine that returns sources",
+      "google_serp": "a Google SERP API, mobile, with AI Overview and People also ask (about $0.002 per query)",
+      "keyword_volume": "a keyword volume API (optional)"
+    },
+    "forbidden": []
+  }
+}

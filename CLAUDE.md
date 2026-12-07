@@ -23,9 +23,9 @@ accounts/
     workflows/          step-by-step recipes (reply handling, lead screening, content batch)
     reports/            daily briefs, meeting notes, weekly updates
 agency/                 profile, AI playbook, deliverables tracker, SOPs, templates
-automations/            outreach-harness, meeting-actions, hiring-signals, run-tracker
+automations/            outreach-harness, meeting-actions, hiring-signals, search-autopilot, run-tracker
 .claude/skills/         this workspace's skills (auto-loaded)
-docs/                   architecture, skills catalog, scheduling, writing a skill
+docs/                   architecture, skills catalog, scheduling, routines, writing a skill
 ```
 
 ## Before any client task, load context in this order
@@ -74,6 +74,7 @@ Outreach tasks also load `context/copy_rules.md` and `context/icp.md`.
 | `/cold-email-review <client>` | Grade and rewrite outreach copy |
 | `/content-batch <client> <channel> <n>` | A batch of LinkedIn or X drafts |
 | `/weekly-report <client>` | Client update + proposed insights.md changes |
+| `/search-autopilot-setup <client> <site repo>` | Install the daily SEO + AEO agent team on a client website |
 | `/proposal-writer` | Proposals and cover letters from `agency/profile.md` |
 
 More open-source skills: `docs/skills-catalog.md` (install with `scripts/install-skill-packs.sh`).

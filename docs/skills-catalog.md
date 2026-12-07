@@ -11,6 +11,7 @@
 | `cold-email-review` | Grading and rewriting cold email or LinkedIn copy |
 | `content-batch` | LinkedIn or X post drafts for one client |
 | `weekly-report` | Client weekly update + proposed `insights.md` changes |
+| `search-autopilot-setup` | Install the daily SEO + AEO agent team (`automations/search-autopilot/`) in a client website repo |
 | `proposal-writer` | Upwork / RFP proposals from `agency/profile.md` |
 
 ## Open-source packs (install with `scripts/install-skill-packs.sh`)

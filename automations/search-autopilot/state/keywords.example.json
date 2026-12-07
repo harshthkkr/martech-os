@@ -1,0 +1,11 @@
+{
+  "note": "Phrases each page should own. track=true keywords get a paid rank check twice a week (about $0.002 each). Keep the tracked set at 40 or fewer.",
+  "country": "US",
+  "language": "en",
+  "keywords": [
+    {"kw": "tracking plan template", "page": "/guides/tracking-plan/", "track": true},
+    {"kw": "event tracking plan", "page": "/guides/tracking-plan/", "track": true},
+    {"kw": "product metrics for saas", "page": "/guides/product-metrics/", "track": true},
+    {"kw": "feature adoption rate", "page": "/guides/product-metrics/", "track": false}
+  ]
+}

@@ -73,13 +73,14 @@ Then open the repo in Claude Code (`claude`) and try:
 | `CLAUDE.md` | Agency-wide rules Claude follows in every session: context load order, human gates, no cross-client leakage |
 | `accounts/_template/` | The client folder: brand voice, ICP, copy rules, framework, insights, workflows, copy bank, review packages |
 | `accounts/acme-analytics/` | A fictional client with every file filled in. The quality bar for real ones |
-| `.claude/skills/` | 8 skills, auto-loaded when you open the repo in Claude Code |
+| `.claude/skills/` | 9 skills, auto-loaded when you open the repo in Claude Code |
 | `automations/outreach-harness/` | Daily per-client outreach monitor: HeyReach + Instantly adapters (read-only), rule engine, brief, Slack digest |
 | `automations/meeting-actions/` | Fathom recordings → action items per client → queue you work with `/meeting-actions` |
 | `automations/hiring-signals/` | New business for the agency: companies posting that they are hiring GTM or content roles (LinkedIn + X via Apify) |
+| `automations/search-autopilot/` | A daily SEO + AEO agent team for a client website: Scout, Answer tracker, Strategist, Editor, Writer, independent Checker, Coach, Reporter. Dry-run first, PRs only, 14-day experiments |
 | `automations/run-tracker/` | Run history, failure classes and Slack alerts for any scheduled job, kept in git |
 | `agency/` | Your profile (feeds proposals), AI playbook, deliverables tracker, SOPs, cold email checklist, post templates |
-| `docs/` | Architecture, skills catalog, scheduling, how to write a skill |
+| `docs/` | Architecture, skills catalog, scheduling, client routines (unattended runs), how to write a skill |
 | `scripts/install-skill-packs.sh` | Installs ~180 open-source marketing skills from their authors' repos |
 
 ## Skills
@@ -94,6 +95,7 @@ Then open the repo in Claude Code (`claude`) and try:
 | `/content-batch` | LinkedIn or X drafts from the brand file and what `insights.md` says works |
 | `/weekly-report` | Client-ready weekly update, plus a proposed diff to `insights.md` |
 | `/proposal-writer` | Upwork or RFP proposals matched to real case studies in `agency/profile.md` |
+| `/search-autopilot-setup` | Installs the SEO + AEO agent team into a client's website repo and does a first dry run |
 
 ## Design principles
 
